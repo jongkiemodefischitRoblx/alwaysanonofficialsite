@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnonOfficial Sites - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --success: #00b09b;
+            --warning: #f46b45;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.1;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-card.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            height: 80px;
+            width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .product-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #96c93d);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(to right, var(--warning), #eea849);
+            color: white;
+        }
+        
+        .restock-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--warning);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .footer-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .partners {
+            margin: 25px 0;
+        }
+        
+        .partners h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .partner-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .partner-link {
+            color: #a3d9ff;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .partner-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .channel-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #a3d9ff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .channel-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--dark);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            color: var(--dark);
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .option-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .option-item {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .option-item.selected {
+            background: #e3f2fd;
+            border-left-color: var(--secondary);
+        }
+        
+        .selection-result {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        /* iPhone Notification */
+        .iphone-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1100;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            max-width: 350px;
+        }
+        
+        .iphone-notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-icon {
+            background: var(--success);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .notification-content h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .notification-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Welcome Modal */
+        .welcome-modal .modal-content {
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        .welcome-thumbnail {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .welcome-modal h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>AnonOfficial Sites</h1>
+            <p>Halo Selamat Datang Di AnonOfficial Sites Pilih Produk Yang Tersedia Ya Kak/Bang</p>
+        </header>
+        
+        <!-- Products Grid -->
+        <div class="products-grid">
+            <!-- Panel Pterodactyl -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3>PANEL PTERODACTYL</h3>
+                <p>Panel server game dengan performa tinggi dan stabil untuk kebutuhan gaming Anda.</p>
+                <button class="btn btn-primary" id="btn-panel">
+                    <i class="fas fa-shopping-cart"></i> Pilih Produk
+                </button>
+            </div>
+            
+            <!-- VPS DigitalOcean -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <h3>VPS DIGITALOCEAN</h3>
+                <p>Virtual Private Server dengan konfigurasi beragam, SSD cepat, dan bandwidth besar.</p>
+                <button class="btn btn-primary" id="btn-vps">
+                    <i class="fas fa-shopping-cart"></i> Pilih Produk
+                </button>
+            </div>
+            
+            <!-- Noktel Indo -->
+            <div class="product-card" id="noktel-card">
+                <div class="product-icon">
+                    <i class="fas fa-sim-card"></i>
+                </div>
+                <h3>NOKTEL INDO</h3>
+                <p>Nomor telepon Indonesia untuk registrasi aplikasi dengan harga terjangkau.</p>
+                <button class="btn btn-primary" id="btn-noktel">
+                    <i class="fas fa-shopping-cart"></i> Pilih Produk
+                </button>
+                <div class="restock-tag" id="noktel-stock">STOCK: 1</div>
+            </div>
+            
+            <!-- Nokwa Indo -->
+            <div class="product-card disabled" id="nokwa-card">
+                <div class="product-icon">
+                    <i class="fas fa-sim-card"></i>
+                </div>
+                <h3>NOKWA INDO</h3>
+                <p>Nomor WhatsApp Indonesia untuk keperluan bisnis dan komunikasi.</p>
+                <button class="btn btn-secondary" id="btn-nokwa" disabled>
+                    <i class="fas fa-clock"></i> RESTOCK
+                </button>
+                <div class="restock-tag">RESTOCK</div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <h3 class="footer-title">ALWAYSANON OFFICIAL</h3>
+            
+            <div class="contact-links">
+                <a href="https://t.me/alwaysanon_official" target="_blank" class="contact-link">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="#" id="whatsapp-link" class="contact-link">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+            
+            <div class="partners">
+                <h4>PARTNERS BY:</h4>
+                <div class="partner-links">
+                    <a href="https://t.me/tanzgntg" target="_blank" class="partner-link">TANZ</a>
+                    <a href="https://t.me/oxa_offc" target="_blank" class="partner-link">OXA</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4>MY CHANNELS TELEGRAM:</h4>
+                <a href="https://t.me/alwaysanon_offc" target="_blank" class="channel-link">
+                    ALWAYSANON CHANNELS
+                </a>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Welcome Modal -->
+    <div class="modal welcome-modal" id="welcome-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ALWAYSANON MARKETS SITES</h2>
+                <button class="close-btn" id="close-welcome">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="welcome-thumbnail">
+                    ALWAYSANON MARKETS
+                </div>
+                <p style="font-size: 1.1rem; line-height: 1.6; color: #555;">
+                    MAU CARI YANG MURAH? YUK KE ALWAYSANON MARKETS AJA JAMIN SEMUA MURAH
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Panel Pterodactyl Modal -->
+    <div class="modal" id="panel-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>PRODUK PANEL PTERODACTYL</h2>
+                <button class="close-btn" id="close-panel">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="username">Masukan Username</label>
+                    <input type="text" id="username" placeholder="Username Anda" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; margin: 10px 0 20px;">
+                </div>
+                
+                <h3>PILIH RAM</h3>
+                <ul class="option-list" id="panel-ram-options">
+                    <!-- RAM options will be generated by JavaScript -->
+                </ul>
+                
+                <div class="selection-result" id="panel-result">
+                    <!-- Selection result will appear here -->
+                </div>
+                
+                <button class="btn btn-success" id="panel-bayar" style="width: 100%; display: none;">
+                    <i class="fas fa-credit-card"></i> BAYAR
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- VPS DigitalOcean Modal -->
+    <div class="modal" id="vps-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>PRODUK VPS DIGITALOCEAN</h2>
+                <button class="close-btn" id="close-vps">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>PILIH PAKET</h3>
+                <ul class="option-list" id="vps-options">
+                    <!-- VPS options will be generated by JavaScript -->
+                </ul>
+                
+                <div class="selection-result" id="vps-result">
+                    <!-- Selection result will appear here -->
+                </div>
+                
+                <button class="btn btn-success" id="vps-bayar" style="width: 100%; display: none;">
+                    <i class="fas fa-credit-card"></i> BAYAR
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Noktel Indo Modal -->
+    <div class="modal" id="noktel-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>PRODUK NOKTEL INDO</h2>
+                <button class="close-btn" id="close-noktel">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin: 20px 0;">
+                    <h3 id="noktel-stock-modal">STOCK NOKTEL: 1</h3>
+                    <h3>PRICE NOKTEL: 3.000 IDR</h3>
+                </div>
+                
+                <div class="selection-result" id="noktel-result" style="text-align: center;">
+                    <!-- Selection result will appear here -->
+                </div>
+                
+                <button class="btn btn-success" id="noktel-bayar" style="width: 100%;">
+                    <i class="fas fa-credit-card"></i> BAYAR
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- iPhone Notification -->
+    <div class="iphone-notification" id="iphone-notification">
+        <div class="notification-icon">
+           <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <h4>System</h4>
+            <p id="notification-message">Berhasil Order Mengalihkan...</p>
+        </div>
+    </div>
+    
+    <script>
+        // Data produk
+        const panelRams = [
+            { ram: "1GB", price: "1K" },
+            { ram: "2GB", price: "2K" },
+            { ram: "3GB", price: "3K" },
+            { ram: "4GB", price: "4K" },
+            { ram: "5GB", price: "5K" },
+            { ram: "6GB", price: "6K" },
+            { ram: "7GB", price: "7K" },
+            { ram: "8GB", price: "8K" },
+            { ram: "9GB", price: "9K" },
+            { ram: "UNLI", price: "10K" }
+        ];
+        
+        const vpsOptions = [
+            { ram: "2GB 2 CPU | 60GB SSD | 3TB BW", price: "5.000" },
+            { ram: "4GB 2 CPU | 80GB SSD | 4TB BW", price: "5.000" },
+            { ram: "8GB 4 CPU | 160GB SSD | 5TB BW", price: "5.000" },
+            { ram: "16GB 4 CPU | 200GB SSD | 8TB BW", price: "5.000" },
+            { ram: "16GB 8 CPU | 320GB SSD | 6TB BW", price: "5.000" }
+        ];
+        
+        // State aplikasi
+        let selectedPanelRam = null;
+        let selectedVpsOption = null;
+        let noktelSold = localStorage.getItem('noktelSold') === 'true' || false;
+        let nokwaRestockTime = localStorage.getItem('nokwaRestockTime');
+        
+        // Inisialisasi waktu restock jika belum ada
+        if (!nokwaRestockTime) {
+            const restockTime = new Date();
+            restockTime.setHours(restockTime.getHours() + 30); // 30 jam dari sekarang
+            localStorage.setItem('nokwaRestockTime', restockTime.getTime());
+            nokwaRestockTime = restockTime.getTime();
+        }
+        
+        // Periksa apakah sudah waktunya restock Nokwa
+        function checkNokwaRestock() {
+            const now = new Date().getTime();
+            if (now >= nokwaRestockTime) {
+                // Aktifkan produk Nokwa
+                document.getElementById('nokwa-card').classList.remove('disabled');
+                document.getElementById('btn-nokwa').disabled = false;
+                document.getElementById('btn-nokwa').classList.remove('btn-secondary');
+                document.getElementById('btn-nokwa').classList.add('btn-primary');
+                document.getElementById('btn-nokwa').innerHTML = '<i class="fas fa-shopping-cart"></i> Pilih Produk';
+                
+                // Hapus tag RESTOCK
+                const restockTag = document.querySelector('#nokwa-card .restock-tag');
+                if (restockTag) restockTag.remove();
+                
+                // Reset waktu restock untuk 30 jam berikutnya
+                const newRestockTime = new Date();
+                newRestockTime.setHours(newRestockTime.getHours() + 30);
+                localStorage.setItem('nokwaRestockTime', newRestockTime.getTime());
+            } else {
+                // Tampilkan countdown
+                const timeLeft = nokwaRestockTime - now;
+                const hoursLeft = Math.floor(timeLeft / (1000 * 60 * 60));
+                const minutesLeft = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('btn-nokwa').innerHTML = `<i class="fas fa-clock"></i> RESTOCK (${hoursLeft}j ${minutesLeft}m)`;
+            }
+        }
+        
+        // Tampilkan modal selamat datang saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            // Tampilkan modal selamat datang
+            setTimeout(() => {
+                document.getElementById('welcome-modal').style.display = 'flex';
+            }, 500);
+            
+            // Periksa status Noktel
+            if (noktelSold) {
+                document.getElementById('noktel-stock').textContent = 'STOCK: 0';
+                document.getElementById('noktel-stock-modal').textContent = 'STOCK NOKTEL: 0';
+                document.getElementById('btn-noktel').disabled = true;
+                document.getElementById('btn-noktel').classList.remove('btn-primary');
+                document.getElementById('btn-noktel').classList.add('btn-secondary');
+                document.getElementById('btn-noktel').innerHTML = '<i class="fas fa-clock"></i> RESTOCK OTOMATIS 27JAM';
+                
+                // Atur restock otomatis 27 jam
+                setTimeout(() => {
+                    localStorage.removeItem('noktelSold');
+                    location.reload();
+                }, 27 * 60 * 60 * 1000); // 27 jam
+            }
+            
+            // Periksa restock Nokwa
+            checkNokwaRestock();
+            setInterval(checkNokwaRestock, 60000); // Periksa setiap menit
+            
+            // Isi opsi RAM untuk Panel Pterodactyl
+            const panelRamOptions = document.getElementById('panel-ram-options');
+            panelRams.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.innerHTML = `${item.ram} &gt; ${item.price}`;
+                li.dataset.ram = item.ram;
+                li.dataset.price = item.price;
+                li.addEventListener('click', function() {
+                    // Hapus selected dari semua item
+                    document.querySelectorAll('#panel-ram-options .option-item').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    
+                    // Tambahkan selected ke item yang diklik
+                    this.classList.add('selected');
+                    
+                    // Simpan pilihan
+                    selectedPanelRam = {
+                        ram: this.dataset.ram,
+                        price: this.dataset.price
+                    };
+                    
+                    // Tampilkan hasil seleksi
+                    const resultDiv = document.getElementById('panel-result');
+                    resultDiv.innerHTML = `succes select ${selectedPanelRam.ram} price ${selectedPanelRam.price}`;
+                    resultDiv.style.display = 'block';
+                    
+                    // Tampilkan tombol bayar
+                    document.getElementById('panel-bayar').style.display = 'block';
+                });
+                
+                panelRamOptions.appendChild(li);
+            });
+            
+            // Isi opsi untuk VPS DigitalOcean
+            const vpsOptionsList = document.getElementById('vps-options');
+            vpsOptions.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.innerHTML = `
+                    <strong>${item.ram}</strong>
+                    <div style="margin-top: 5px; color: #666;">└➤ Rp ${item.price} IDR</div>
+                `;
+                li.dataset.ram = item.ram;
+                li.dataset.price = item.price;
+                li.addEventListener('click', function() {
+                    // Hapus selected dari semua item
+                    document.querySelectorAll('#vps-options .option-item').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    
+                    // Tambahkan selected ke item yang diklik
+                    this.classList.add('selected');
+                    
+                    // Simpan pilihan
+                    selectedVpsOption = {
+                        ram: this.dataset.ram,
+                        price: this.dataset.price
+                    };
+                    
+                    // Tampilkan hasil seleksi
+                    const resultDiv = document.getElementById('vps-result');
+                    resultDiv.innerHTML = `succes select ${selectedVpsOption.ram} price ${selectedVpsOption.price}`;
+                    resultDiv.style.display = 'block';
+                    
+                    // Tampilkan tombol bayar
+                    document.getElementById('vps-bayar').style.display = 'block';
+                });
+                
+                vpsOptionsList.appendChild(li);
+            });
+        });
+        
+        // Event listeners untuk tombol produk
+        document.getElementById('btn-panel').addEventListener('click', function() {
+            document.getElementById('panel-modal').style.display = 'flex';
+        });
+        
+        document.getElementById('btn-vps').addEventListener('click', function() {
+            document.getElementById('vps-modal').style.display = 'flex';
+        });
+        
+        document.getElementById('btn-noktel').addEventListener('click', function() {
+            if (!noktelSold) {
+                document.getElementById('noktel-modal').style.display = 'flex';
+                
+                // Tampilkan hasil seleksi
+                const resultDiv = document.getElementById('noktel-result');
+                resultDiv.innerHTML = `succes select Noktel Indo price 3.000`;
+                resultDiv.style.display = 'block';
+            }
+        });
+        
+        document.getElementById('btn-nokwa').addEventListener('click', function() {
+            if (!this.disabled) {
+                alert('Fitur Nokwa Indo akan segera hadir!');
+            }
+        });
+        
+        // Event listeners untuk tombol close modal
+        document.getElementById('close-welcome').addEventListener('click', function() {
+            document.getElementById('welcome-modal').style.display = 'none';
+        });
+        
+        document.getElementById('close-panel').addEventListener('click', function() {
+            document.getElementById('panel-modal').style.display = 'none';
+        });
+        
+        document.getElementById('close-vps').addEventListener('click', function() {
+            document.getElementById('vps-modal').style.display = 'none';
+        });
+        
+        document.getElementById('close-noktel').addEventListener('click', function() {
+            document.getElementById('noktel-modal').style.display = 'none';
+        });
+        
+        // Tutup modal saat klik di luar konten modal
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+        
+        // Event listener untuk WhatsApp link
+        document.getElementById('whatsapp-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('SEGERA HADIR...');
+        });
+        
+        // Fungsi untuk menampilkan notifikasi iPhone style
+        function showNotification(product) {
+            const notification = document.getElementById('iphone-notification');
+            const message = document.getElementById('notification-message');
+            
+            message.textContent = `Berhasil Order ${product} Mengalihkan...`;
+            notification.classList.add('show');
+            
+            // Sembunyikan notifikasi setelah 4 detik
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Fungsi untuk redirect ke Telegram dengan detail transaksi
+        function redirectToTelegram(product, details) {
+            const telegramUrl = `https://t.me/alwaysanon_official?text=${encodeURIComponent(details)}`;
+            
+            // Tampilkan notifikasi
+            showNotification(product);
+            
+            // Redirect setelah 4 detik
+            setTimeout(() => {
+                window.open(telegramUrl, '_blank');
+            }, 4000);
+        }
+        
+        // Event listeners untuk tombol bayar
+        document.getElementById('panel-bayar').addEventListener('click', function() {
+            if (!selectedPanelRam) {
+                alert('Silakan pilih RAM terlebih dahulu!');
+                return;
+            }
+            
+            const username = document.getElementById('username').value;
+            if (!username) {
+                alert('Silakan masukkan username!');
+                return;
+            }
+            
+            const details = `Order Panel Pterodactyl\nUsername: ${username}\nRAM: ${selectedPanelRam.ram}\nHarga: ${selectedPanelRam.price}\n\nTerima kasih telah berbelanja di AnonOfficial Sites!`;
+            redirectToTelegram('Panel Pterodactyl', details);
+        });
+        
+        document.getElementById('vps-bayar').addEventListener('click', function() {
+            if (!selectedVpsOption) {
+                alert('Silakan pilih paket VPS terlebih dahulu!');
+                return;
+            }
+            
+            const details = `Order VPS DigitalOcean\nPaket: ${selectedVpsOption.ram}\nHarga: Rp ${selectedVpsOption.price} IDR\n\nTerima kasih telah berbelanja di AnonOfficial Sites!`;
+            redirectToTelegram('VPS DigitalOcean', details);
+        });
+        
+        document.getElementById('noktel-bayar').addEventListener('click', function() {
+            if (noktelSold) {
+                alert('Maaf, stok Noktel sudah habis!');
+                return;
+            }
+            
+            // Tandai Noktel sebagai terjual
+            noktelSold = true;
+            localStorage.setItem('noktelSold', 'true');
+            
+            // Update tampilan
+            document.getElementById('noktel-stock').textContent = 'STOCK: 0';
+            document.getElementById('noktel-stock-modal').textContent = 'STOCK NOKTEL: 0';
+            document.getElementById('btn-noktel').disabled = true;
+            document.getElementById('btn-noktel').classList.remove('btn-primary');
+            document.getElementById('btn-noktel').classList.add('btn-secondary');
+            document.getElementById('btn-noktel').innerHTML = '<i class="fas fa-clock"></i> RESTOCK OTOMATIS 27JAM';
+            
+            const details = `Order Noktel Indo\nHarga: 3.000 IDR\n\nTerima kasih telah berbelanja di AnonOfficial Sites!`;
+            redirectToTelegram('Noktel Indo', details);
+            
+            // Tutup modal
+            document.getElementById('noktel-modal').style.display = 'none';
+            
+            // Atur restock otomatis 27 jam
+            setTimeout(() => {
+                localStorage.removeItem('noktelSold');
+                location.reload();
+            }, 27 * 60 * 60 * 1000); // 27 jam
+        });
+    </script>
+</body>
+</html>
